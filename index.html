@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherX | Premium Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <script src="theme-init.js"></script>
+
+    <nav class="navbar navbar-expand-lg glass-nav mb-4 py-3">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 hover-lift" href="#" id="navHome" title="Back to Dashboard">
+                <i class="bi bi-cloud-sun-fill text-accent fs-3 floating-icon"></i>
+                <span class="fw-bold fs-4">WeatherX</span>
+            </a>
+            
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <div class="search-bar glass-input-wrapper d-none d-md-flex align-items-center px-3 rounded-pill">
+                    <i class="bi bi-search text-muted"></i>
+                    <input type="text" id="cityInput" class="form-control glass-input border-0 shadow-none" placeholder="Search city..." autocomplete="off">
+                    <button id="searchBtn" class="btn btn-sm btn-icon glass-btn rounded-circle border-0" aria-label="Search">
+                        <i class="bi bi-arrow-right-circle-fill text-accent fs-5"></i>
+                    </button>
+                </div>
+                
+                <button class="btn btn-icon glass-btn rounded-circle d-md-none" id="mobileSearchToggle">
+                    <i class="bi bi-search"></i>
+                </button>
+
+                <button class="btn btn-icon glass-btn rounded-circle d-flex align-items-center justify-content-center" id="themeToggleBtn" aria-label="Toggle Theme">
+                    <i class="bi bi-moon-fill fs-5" id="themeIcon"></i>
+                </button>
+
+                <div class="position-relative profile-wrapper">
+                    <div class="profile-avatar rounded-circle glass-card d-flex justify-content-center align-items-center hover-lift" id="profileBtn" role="button">
+                        <i class="bi bi-person-fill fs-5"></i>
+                    </div>
+                    
+                    <div class="glass-dropdown custom-dropdown-menu" id="profileDropdown">
+                        <div class="px-3 py-2 border-bottom glass-border mb-2">
+                            <p class="mb-0 fw-semibold" id="dropdownAccountName">Asad Ahmed</p>
+                            <p class="text-muted fs-sm mb-0">Premium User</p>
+                        </div>
+                        <a href="#" class="dropdown-item" id="navMyProfile"><i class="bi bi-person me-2"></i> My Profile</a>
+                        <a href="#" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-gear me-2"></i> Settings</a>
+                        <hr class="glass-divider my-2">
+                        <a href="#" class="dropdown-item" id="navHelpSupport"><i class="bi bi-question-circle me-2"></i> Help & Support</a>
+                        <a href="#" class="dropdown-item" id="navAboutApp"><i class="bi bi-info-circle me-2"></i> About App</a>
+                        <hr class="glass-divider my-2">
+                        <a href="#" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4 mb-4 d-none" id="mobileSearchWrapper">
+        <div class="search-bar-mobile glass-input-wrapper align-items-center px-3 rounded-pill flex-grow-1 d-flex w-100">
+            <i class="bi bi-search text-muted"></i>
+            <input type="text" id="cityInputMobile" class="form-control glass-input border-0 shadow-none" placeholder="Search city..." autocomplete="off">
+        </div>
+    </div>
+
+    <main class="container-fluid px-4 pb-5">
+        
+        <div id="dashboardView" class="row g-4 fade-in">
+            <div class="col-12 col-xl-4 col-lg-5">
+                
+                <div class="glass-card p-4 mb-4 hover-lift" id="currentWeatherCard">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h2 class="fw-bold mb-0" id="cityName">San Francisco</h2>
+                            <p class="text-muted mb-0" id="currentDate">Monday, Oct 24</p>
+                        </div>
+                        <i class="bi bi-geo-alt-fill text-accent fs-4"></i>
+                    </div>
+                    
+                    <div class="d-flex align-items-center justify-content-center my-4 py-3">
+                        <i class="bi bi-cloud-sun display-1 text-primary me-4 floating-icon" id="currentWeatherIcon"></i>
+                        <div>
+                            <h1 class="display-2 fw-bold mb-0"><span id="currentTemp">28</span>°C</h1>
+                            <p class="fs-5 text-muted mb-0" id="currentCondition">Partly Cloudy</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="glass-divider">
+                    
+                    <div class="row text-center mt-4">
+                        <div class="col-4">
+                            <p class="text-muted mb-1 fs-sm">High / Low</p>
+                            <p class="fw-semibold mb-0"><span id="tempHigh">32</span>° / <span id="tempLow">18</span>°</p>
+                        </div>
+                        <div class="col-4 border-start border-end glass-border">
+                            <p class="text-muted mb-1 fs-sm">Feels Like</p>
+                            <p class="fw-semibold mb-0"><span id="feelsLike">30</span>°C</p>
+                        </div>
+                        <div class="col-4">
+                            <p class="text-muted mb-1 fs-sm">Visibility</p>
+                            <p class="fw-semibold mb-0"><span id="visibility">10</span> km</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 hover-lift">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-semibold mb-0">7-Day Forecast</h5>
+                        <i class="bi bi-calendar3 text-muted"></i>
+                    </div>
+                    <div class="d-flex flex-column gap-3" id="weeklyForecastContainer">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Today</span>
+                            <i class="bi bi-sun-fill text-warning fs-5"></i>
+                            <span class="fw-semibold">18° <span class="text-muted ms-2">32°</span></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Tue</span>
+                            <i class="bi bi-cloud-drizzle-fill text-primary fs-5"></i>
+                            <span class="fw-semibold">16° <span class="text-muted ms-2">24°</span></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Wed</span>
+                            <i class="bi bi-cloud-lightning-rain-fill text-secondary fs-5"></i>
+                            <span class="fw-semibold">15° <span class="text-muted ms-2">22°</span></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Thu</span>
+                            <i class="bi bi-cloud-sun-fill text-accent fs-5"></i>
+                            <span class="fw-semibold">17° <span class="text-muted ms-2">26°</span></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Fri</span>
+                            <i class="bi bi-sun-fill text-warning fs-5"></i>
+                            <span class="fw-semibold">19° <span class="text-muted ms-2">30°</span></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Sat</span>
+                            <i class="bi bi-sun-fill text-warning fs-5"></i>
+                            <span class="fw-semibold">20° <span class="text-muted ms-2">31°</span></span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted forecast-day">Sun</span>
+                            <i class="bi bi-clouds-fill text-muted fs-5"></i>
+                            <span class="fw-semibold">18° <span class="text-muted ms-2">27°</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-8 col-lg-7 d-flex flex-column gap-4">
+                
+                <div class="glass-card p-4 hover-lift">
+                    <h5 class="fw-semibold mb-3">Today at a Glance</h5>
+                    <div class="hourly-scroll d-flex gap-3 overflow-auto pb-2" id="hourlyForecastContainer">
+                        <div class="hourly-item text-center glass-card-inner p-3 rounded-4 min-w-100 transition-all">
+                            <p class="text-muted mb-2">9 AM</p>
+                            <i class="bi bi-sun-fill text-warning fs-3 mb-2 d-block"></i>
+                            <p class="fw-bold mb-0">21°</p>
+                        </div>
+                        <div class="hourly-item text-center glass-card-inner p-3 rounded-4 min-w-100 bg-primary-soft transition-all">
+                            <p class="text-muted mb-2">12 PM</p>
+                            <i class="bi bi-cloud-sun-fill text-accent fs-3 mb-2 d-block"></i>
+                            <p class="fw-bold mb-0">28°</p>
+                        </div>
+                        <div class="hourly-item text-center glass-card-inner p-3 rounded-4 min-w-100 transition-all">
+                            <p class="text-muted mb-2">3 PM</p>
+                            <i class="bi bi-cloud-fill text-muted fs-3 mb-2 d-block"></i>
+                            <p class="fw-bold mb-0">26°</p>
+                        </div>
+                        <div class="hourly-item text-center glass-card-inner p-3 rounded-4 min-w-100 transition-all">
+                            <p class="text-muted mb-2">6 PM</p>
+                            <i class="bi bi-cloud-rain-fill text-primary fs-3 mb-2 d-block"></i>
+                            <p class="fw-bold mb-0">23°</p>
+                        </div>
+                        <div class="hourly-item text-center glass-card-inner p-3 rounded-4 min-w-100 transition-all">
+                            <p class="text-muted mb-2">9 PM</p>
+                            <i class="bi bi-moon-stars-fill text-secondary fs-3 mb-2 d-block"></i>
+                            <p class="fw-bold mb-0">19°</p>
+                        </div>
+                         <div class="hourly-item text-center glass-card-inner p-3 rounded-4 min-w-100 transition-all">
+                            <p class="text-muted mb-2">12 AM</p>
+                            <i class="bi bi-moon-fill text-muted fs-3 mb-2 d-block"></i>
+                            <p class="fw-bold mb-0">17°</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="fw-semibold mb-3 px-1">Weather Highlights</h5>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <div class="glass-card p-4 hover-lift h-100">
+                                <p class="text-muted fs-sm mb-2">UV Index</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="fw-bold mb-0"><span id="uvIndex">5</span> <span class="fs-6 fw-normal text-muted" id="uvLabel">Moderate</span></h3>
+                                    <i class="bi bi-brightness-high text-warning fs-1 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-card p-4 hover-lift h-100">
+                                <p class="text-muted fs-sm mb-2">Wind Speed</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="fw-bold mb-0"><span id="windSpeed">12</span> <span class="fs-6 fw-normal text-muted">km/h</span></h3>
+                                    <i class="bi bi-wind text-info fs-1 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-card p-4 hover-lift h-100">
+                                <p class="text-muted fs-sm mb-2">Sunrise / Sunset</p>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-sunrise text-warning"></i>
+                                        <span class="fw-semibold" id="sunriseTime">06:24 AM</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-sunset text-accent"></i>
+                                        <span class="fw-semibold" id="sunsetTime">07:12 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-card p-4 hover-lift h-100">
+                                <p class="text-muted fs-sm mb-2">Humidity</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="fw-bold mb-0"><span id="humidity">45</span><span class="fs-6 fw-normal text-muted">%</span></h3>
+                                    <i class="bi bi-droplet-half text-primary fs-1 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-card p-4 hover-lift h-100">
+                                <p class="text-muted fs-sm mb-2">Air Quality</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="fw-bold mb-0"><span id="aqiValue">42</span> <span class="fs-6 fw-normal text-success" id="aqiLabel">Good</span></h3>
+                                    <i class="bi bi-lungs text-success fs-1 opacity-75" id="aqiIcon"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-card p-4 hover-lift h-100">
+                                <p class="text-muted fs-sm mb-2">Pressure</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="fw-bold mb-0"><span id="pressure">1012</span> <span class="fs-6 fw-normal text-muted">hPa</span></h3>
+                                    <i class="bi bi-speedometer2 text-secondary fs-1 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-0 hover-lift overflow-hidden position-relative map-placeholder mt-2">
+                    <div class="position-absolute w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-dark-overlay z-1 transition-all">
+                        <i class="bi bi-map fs-1 text-white mb-2 floating-icon"></i>
+                        <h5 class="text-white fw-semibold">Global Weather Radar</h5>
+                        <button class="btn btn-sm btn-outline-light rounded-pill mt-2 px-4 backdrop-blur">Explore Map</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="profileView" class="row justify-content-center d-none fade-in">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                
+                <div class="glass-card p-4 mb-4 text-center position-relative">
+                    <button class="btn btn-icon glass-btn rounded-circle position-absolute top-0 start-0 m-4 shadow-none" id="backToDashboardBtn" title="Back">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    
+                    <div class="profile-avatar-large rounded-circle glass-card-inner d-flex justify-content-center align-items-center mx-auto mb-3 mt-2 shadow-sm">
+                        <i class="bi bi-person-fill text-primary" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1" id="displayAccountName">Asad Ahmed</h3>
+                    <p class="text-muted mb-0">asad.ahmed@example.com</p>
+                </div>
+
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="fw-semibold mb-4 px-1">Account Information</h5>
+                    
+                    <div class="mb-4">
+                        <label class="form-label text-muted fs-sm fw-semibold px-1">Username</label>
+                        <div class="d-flex align-items-center justify-content-between glass-box px-3 py-2 rounded" id="usernameDisplayWrapper">
+                            <span id="displayUsername" class="fw-medium">Asad Ahmed</span>
+                            <button class="btn btn-sm btn-link text-accent p-0 shadow-none hover-scale" id="editUsernameBtn" title="Edit Username">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+                        </div>
+                        <div class="d-none flex-column gap-2 mt-1" id="usernameEditWrapper">
+                            <input type="text" id="editUsernameInput" class="form-control glass-box border rounded px-3 py-2 text-main fw-medium shadow-none" value="Asad Ahmed">
+                            <div class="d-flex justify-content-end gap-2 mt-2">
+                                <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 shadow-none" id="cancelUsernameBtn">Cancel</button>
+                                <button class="btn btn-sm btn-primary rounded-pill px-3 shadow-none" id="saveUsernameBtn">Save</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted fs-sm fw-semibold px-1">Email Address</label>
+                        <div class="glass-box px-3 py-2 rounded opacity-75" style="cursor: not-allowed;">
+                            <span class="text-muted fw-medium">asad.ahmed@example.com</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted fs-sm fw-semibold px-1">Password</label>
+                        <div class="d-flex align-items-center justify-content-between glass-box px-3 py-1 rounded">
+                            <input type="password" id="profilePasswordInput" class="form-control bg-transparent border-0 shadow-none px-0 fw-medium text-main" value="SecretPass123!" readonly>
+                            <button class="btn btn-sm btn-link text-muted p-0 shadow-none fs-5 hover-scale" id="togglePasswordBtn" title="Toggle Visibility">
+                                <i class="bi bi-eye-fill" id="passwordEyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="glass-divider my-4">
+                    
+                    <div class="d-flex justify-content-end gap-3 mt-2">
+                        <button class="btn btn-outline-secondary rounded-pill px-4 shadow-none fw-medium" id="cancelProfileChanges">Cancel</button>
+                        <button class="btn btn-primary rounded-pill px-4 shadow-none fw-medium" id="saveProfileChangesBtn">Save Changes</button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Help & Support View -->
+        <div id="helpView" class="row justify-content-center d-none fade-in">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                <div class="glass-card p-4 mb-4 text-center position-relative">
+                    <button class="btn btn-icon glass-btn rounded-circle position-absolute top-0 start-0 m-4 shadow-none" id="backToDashboardFromHelp" title="Back">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <div class="pt-4">
+                        <i class="bi bi-question-circle text-primary" style="font-size: 3.5rem;"></i>
+                        <h3 class="fw-bold mt-3">Help & Support</h3>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="fw-semibold mb-3">Contact Us</h5>
+                    <p class="text-muted mb-3">Feel free to reach out via email for any inquiries.</p>
+                    <a href="mailto:bazam8188@gmail.com" class="btn btn-primary rounded-pill w-100 py-2 shadow-none">
+                        <i class="bi bi-envelope-fill me-2"></i> bazam8188@gmail.com
+                    </a>
+                </div>
+
+                <div class="glass-card p-4">
+                    <h5 class="fw-semibold mb-3">Need Instant Help?</h5>
+                    <a href="https://wa.link/fjjj05" target="_blank" class="btn btn-success rounded-pill w-100 py-2 shadow-none">
+                        <i class="bi bi-whatsapp me-2"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Us View -->
+        <div id="aboutView" class="row justify-content-center d-none fade-in">
+            <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                <div class="glass-card p-4 mb-4 text-center position-relative">
+                    <button class="btn btn-icon glass-btn rounded-circle position-absolute top-0 start-0 m-4 shadow-none" id="backToDashboardFromAbout" title="Back">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <div class="pt-4">
+                        <i class="bi bi-info-circle text-primary" style="font-size: 3.5rem;"></i>
+                        <h3 class="fw-bold mt-3">About WeatherX</h3>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="fw-semibold mb-3">About WeatherX</h5>
+                    <p class="text-muted mb-0">WeatherX is a modern, lightweight and visually rich weather forecasting application designed to provide real-time weather updates in a clean and intuitive interface. It delivers accurate weather information including temperature, humidity, wind speed, and weekly forecasts using reliable weather data APIs. The application is built with a focus on simplicity, performance, and user experience, making it easy for users to quickly check weather conditions for any location around the world. WeatherX combines modern UI design principles with smooth interactions to offer a premium weather tracking experience across all devices.</p>
+                </div>
+
+                <div class="glass-card p-4">
+                    <h5 class="fw-semibold mb-3">Credits</h5>
+                    <p class="mb-1"><strong>Developer:</strong> Asad Haider</p>
+                    <p class="mb-3"><strong>Email:</strong> bazam8188@gmail.com</p>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="https://wa.link/fjjj05" target="_blank" class="btn btn-success rounded-pill w-100 py-2 shadow-none">
+                            <i class="bi bi-whatsapp me-2"></i> WhatsApp
+                        </a>
+                        <a href="https://www.instagram.com/asadah_khamsa/" target="_blank" class="btn btn-outline-primary rounded-pill w-100 py-2 shadow-none">
+                            <i class="bi bi-instagram me-2"></i> Visit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </main>
+
+    <footer class="text-center py-4 text-muted fs-sm glass-footer">
+        <p class="mb-0">© 2026 WeatherX Dashboard. Designed with precision.</p>
+    </footer>
+
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-0 shadow-lg">
+                <div class="modal-header border-bottom glass-border">
+                    <h5 class="modal-title fw-bold" id="settingsModalLabel">
+                        <i class="bi bi-gear-fill text-primary me-2"></i> Dashboard Settings
+                    </h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="mb-4">
+                            <label class="form-label text-muted fs-sm fw-semibold">Temperature Unit</label>
+                            <select class="form-select glass-input border shadow-none">
+                                <option value="celsius" selected>Celsius (°C)</option>
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-muted fs-sm fw-semibold">Wind Speed Unit</label>
+                            <select class="form-select glass-input border shadow-none">
+                                <option value="kmh" selected>Kilometers per hour (km/h)</option>
+                                <option value="mph">Miles per hour (mph)</option>
+                                <option value="ms">Meters per second (m/s)</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-muted fs-sm fw-semibold">Language</label>
+                            <select class="form-select glass-input border shadow-none">
+                                <option value="en" selected>English (US)</option>
+                                <option value="es">Español</option>
+                                <option value="fr">Français</option>
+                                <option value="de">Deutsch</option>
+                            </select>
+                        </div>
+                        <div class="form-check form-switch mb-3 d-flex align-items-center gap-2">
+                            <input class="form-check-input shadow-none fs-5 mt-0" type="checkbox" role="switch" id="pushNotifications" checked>
+                            <label class="form-check-label fw-semibold" for="pushNotifications">Enable Weather Alerts</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-top glass-border">
+                    <button type="button" class="btn btn-link text-muted text-decoration-none shadow-none" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4 shadow-none" data-bs-dismiss="modal">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="ui-enhancements.js"></script>
+
+    <script src="config.js"></script>
+    <script src="helpers.js"></script>
+    <script src="weatherService.js"></script>
+    <script src="uiController.js"></script>
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+    <script src="help.js"></script>
+    <script src="about.js"></script>
+
+</body>
+</html>

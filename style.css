@@ -1,0 +1,357 @@
+/* WeatherX Premium Dashboard Stylesheet
+   Implements a pure CSS glassmorphic aesthetic adapting to Light/Dark modes 
+*/
+
+:root {
+    /* Base Typography */
+    --font-family: 'Poppins', sans-serif;
+
+    /* Base Transition Details */
+    --transition-speed: 0.4s;
+    
+    /* Light Mode Variables (Default) */
+    --bg-color: #F5F7FA;
+    --card-bg: rgba(255, 255, 255, 0.4);
+    --card-bg-inner: rgba(255, 255, 255, 0.6);
+    --card-border: rgba(255, 255, 255, 0.7);
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    --hover-shadow: 0 15px 40px 0 rgba(31, 38, 135, 0.12);
+    
+    --primary: #4F8CFF;
+    --secondary: #7AB8FF;
+    --accent: #00D4FF;
+    
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-divider: rgba(30, 41, 59, 0.08);
+    
+    --bg-gradient-1: rgba(79, 140, 255, 0.15);
+    --bg-gradient-2: rgba(0, 212, 255, 0.15);
+    
+    --dropdown-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Dark Mode Class Definitions */
+body.dark-mode {
+    --bg-color: #0F172A;
+    --card-bg: rgba(15, 23, 42, 0.5);
+    --card-bg-inner: rgba(30, 41, 59, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --hover-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.5);
+    
+    --primary: #60A5FA;
+    --secondary: #38BDF8;
+    --accent: #00D4FF;
+    
+    --text-main: #FFFFFF;
+    --text-muted: #94A3B8;
+    --border-divider: rgba(255, 255, 255, 0.1);
+    
+    --bg-gradient-1: rgba(96, 165, 250, 0.1);
+    --bg-gradient-2: rgba(56, 189, 248, 0.1);
+    
+    --dropdown-bg: rgba(15, 23, 42, 0.85);
+}
+
+/* =========================================
+   Global Styles
+   ========================================= */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, var(--bg-gradient-1), transparent 25%),
+        radial-gradient(circle at 85% 30%, var(--bg-gradient-2), transparent 25%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, label {
+    color: var(--text-main);
+    transition: color var(--transition-speed) ease;
+}
+
+.text-muted { color: var(--text-muted) !important; }
+.text-primary { color: var(--primary) !important; }
+.text-secondary { color: var(--secondary) !important; }
+.text-accent { color: var(--accent) !important; }
+.fs-sm { font-size: 0.875rem; }
+
+/* General utility transitions */
+.transition-all {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   Glassmorphism Utilities
+   ========================================= */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color var(--transition-speed) ease,
+                border-color var(--transition-speed) ease;
+}
+
+.glass-card-inner {
+    background: var(--card-bg-inner);
+    border: 1px solid var(--card-border);
+}
+
+.hover-lift {
+    cursor: pointer;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--hover-shadow);
+}
+
+/* Header Specifics */
+.glass-nav {
+    background: transparent;
+}
+
+.glass-input-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+    width: 300px;
+    transition: background-color var(--transition-speed) ease, border-color 0.2s ease;
+}
+
+.glass-input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.15);
+}
+
+.glass-input {
+    background: transparent !important;
+    color: var(--text-main) !important;
+}
+
+.glass-input::placeholder {
+    color: var(--text-muted);
+}
+
+.glass-input:focus {
+    box-shadow: none;
+}
+
+.glass-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    transition: all 0.2s ease;
+}
+
+.glass-btn:hover {
+    background: var(--card-bg-inner);
+    transform: scale(1.05);
+}
+
+.profile-avatar-large {
+    width: 96px;
+    height: 96px;
+    border: 2px solid var(--card-border);
+    border-radius: 50% !important; /* Forces the circle shape */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-shrink: 0; /* Prevents the container from squishing */
+    margin: 0 auto; /* Keeps it centered */
+}
+
+/* =========================================
+   Custom Dropdown Styles
+   ========================================= */
+.custom-dropdown-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 260px;
+    background: var(--dropdown-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    padding: 0.5rem;
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.custom-dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-dropdown-menu .dropdown-item {
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.custom-dropdown-menu .dropdown-item:hover {
+    background-color: var(--card-bg-inner);
+}
+
+.custom-dropdown-menu .dropdown-item.text-danger:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545 !important;
+}
+
+/* =========================================
+   Modal Customization
+   ========================================= */
+.modal-content.glass-card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(30px);
+}
+.modal-header .btn-close {
+    filter: invert(var(--bs-btn-close-white-filter, 0));
+}
+body.dark-mode .modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+.form-select.glass-input option {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+/* =========================================
+   Component Styles
+   ========================================= */
+.glass-divider {
+    border-color: var(--border-divider);
+    opacity: 1;
+    transition: border-color var(--transition-speed) ease;
+}
+
+.glass-border {
+    border-color: var(--border-divider) !important;
+    transition: border-color var(--transition-speed) ease;
+}
+
+.forecast-day {
+    min-width: 50px;
+}
+
+.hourly-scroll {
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+.hourly-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.min-w-100 {
+    min-width: 100px;
+}
+
+.bg-primary-soft {
+    background: rgba(79, 140, 255, 0.15) !important;
+    border-color: var(--primary) !important;
+}
+
+.map-placeholder {
+    height: 250px;
+    background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="none" stroke="%2364748b" stroke-width="2" stroke-dasharray="10 10" opacity="0.3"/></svg>');
+    background-size: cover;
+}
+
+.bg-dark-overlay {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   Animations & Tweaks
+   ========================================= */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating-icon {
+    animation: float 4s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .glass-input-wrapper {
+        width: 100%;
+    }
+    .display-2 {
+        font-size: 3.5rem;
+    }
+    .hourly-scroll {
+        padding-bottom: 0.5rem;
+    }
+}
+
+/* =========================================
+   FIX: Editable Input Contrast Issue
+   ========================================= */
+.glass-box input.form-control:focus, 
+.glass-box input.form-control {
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: none !important;
+}
+
+.glass-box input.form-control::placeholder {
+    color: var(--text-muted) !important;
+}
+
+input {
+    caret-color: var(--text-main) !important;
+}
+
+/* Help & Support Page Specific Styles */
+#helpView .btn-success {
+    background-color: #25D366;
+    border: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#helpView .btn-success:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* About Page Specific Styles */
+#aboutView .btn-outline-primary {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+#aboutView .btn-outline-primary:hover {
+    background-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
